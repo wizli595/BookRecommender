@@ -9,9 +9,9 @@ export class CreateBookDto {
   @MinLength(1)
   author: string;
 
+  @IsOptional()
   @IsString()
-  @MinLength(1)
-  description: string;
+  description?: string;
 
   @IsOptional()
   @IsString()

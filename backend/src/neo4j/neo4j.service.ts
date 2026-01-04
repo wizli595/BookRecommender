@@ -1,12 +1,22 @@
 import { Injectable, Inject, OnModuleDestroy } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { Driver, Session, Transaction } from 'neo4j-driver';
 
 @Injectable()
 export class Neo4jService implements OnModuleDestroy {
-  constructor(@Inject('NEO4J_DRIVER') private readonly driver: Driver) {}
+  private readonly database?: string;
+
+  constructor(
+    @Inject('NEO4J_DRIVER') private readonly driver: Driver,
+    private readonly configService: ConfigService,
+  ) {
+    this.database = this.configService.get<string>('NEO4J_DATABASE') || undefined;
+  }
 
   getSession(): Session {
-    return this.driver.session();
+    return this.driver.session(
+      this.database ? { database: this.database } : undefined,
+    );
   }
 
   async read(cypher: string, params?: any): Promise<any[]> {

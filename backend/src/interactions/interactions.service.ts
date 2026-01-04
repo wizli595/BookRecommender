@@ -121,8 +121,17 @@ export class InteractionsService {
     const result = await this.neo4jService.read(
       `
       MATCH (u:User {id: $userId})-[r:LIKES|HATES|LOVES]->(b:Book)
-      RETURN b.id as bookId, b.title as bookTitle, b.author as bookAuthor,
-             type(r) as reactionType, r.at as reactedAt
+      OPTIONAL MATCH (b)-[:IN_CATEGORY]->(c:Category)
+      WITH b, r, collect({id: c.id, name: c.name}) as categories
+      RETURN {
+        id: b.id,
+        title: b.title,
+        author: b.author,
+        description: b.description,
+        coverUrl: b.coverUrl,
+        publishedYear: b.publishedYear,
+        categories: categories
+      } as book, type(r) as reactionType, r.at as createdAt
       ORDER BY r.at DESC
       `,
       { userId },
@@ -135,15 +144,23 @@ export class InteractionsService {
     const result = await this.neo4jService.read(
       `
       MATCH (u:User {id: $userId})-[r:FAVORITES]->(b:Book)
-      RETURN b.id as bookId, b.title as bookTitle, b.author as bookAuthor,
-             b.description as bookDescription, b.coverUrl as bookCoverUrl,
-             b.publishedYear as bookPublishedYear, r.at as favoritedAt
+      OPTIONAL MATCH (b)-[:IN_CATEGORY]->(c:Category)
+      WITH b, r, collect({id: c.id, name: c.name}) as categories
+      RETURN {
+        id: b.id,
+        title: b.title,
+        author: b.author,
+        description: b.description,
+        coverUrl: b.coverUrl,
+        publishedYear: b.publishedYear,
+        categories: categories
+      } as book
       ORDER BY r.at DESC
       `,
       { userId },
     );
 
-    return result;
+    return result.map(record => record.book);
   }
 
   async getBookReactionsSummary(bookId: string) {

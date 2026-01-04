@@ -3,7 +3,10 @@ export function cn(...classes: (string | undefined | null | false)[]): string {
 }
 
 export function formatDate(dateString: string): string {
-  return new Date(dateString).toLocaleDateString('en-US', {
+  if (!dateString) return 'N/A';
+  const date = new Date(dateString);
+  if (isNaN(date.getTime())) return 'Invalid Date';
+  return date.toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
@@ -11,6 +14,7 @@ export function formatDate(dateString: string): string {
 }
 
 export function truncate(text: string, length: number): string {
+  if (!text) return '';
   if (text.length <= length) return text;
   return text.slice(0, length) + '...';
 }

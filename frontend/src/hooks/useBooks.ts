@@ -43,6 +43,7 @@ export const useCreateBook = () => {
   return useMutation({
     mutationFn: async (data: CreateBookRequest) => {
       const response = await api.post<Book>('/books', data);
+      console.log('Created book:', response.data);
       return response.data;
     },
     onSuccess: () => {

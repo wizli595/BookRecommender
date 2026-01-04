@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Search, Filter } from 'lucide-react';
 import { useBooks, useSearchBooks } from '@hooks/useBooks';
 import { BookCard } from '@components/BookCard';
@@ -7,14 +7,26 @@ import { ErrorMessage } from '@components/Error';
 
 export const BrowsePage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
+  const [debouncedQuery, setDebouncedQuery] = useState('');
   const [page, setPage] = useState(1);
   const limit = 12;
 
-  const booksQuery = useBooks({ page, limit });
-  const searchQuery_ = useSearchBooks(searchQuery, { page, limit });
+  // Debounce search query
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedQuery(searchQuery);
+    }, 500);
 
-  const isSearching = searchQuery.length > 0;
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
+
+  const booksQuery = useBooks({ page, limit });
+  const searchQuery_ = useSearchBooks(debouncedQuery, { page, limit });
+
+  const isSearching = debouncedQuery.length > 0;
   const { data, isLoading, error } = isSearching ? searchQuery_ : booksQuery;
+
+  const displayedBooks = useMemo(() => data?.data || [], [data?.data]);
 
   if (isLoading) return <LoadingSpinner message="Loading books..." />;
 
@@ -60,11 +72,11 @@ export const BrowsePage: React.FC = () => {
         )}
 
         {/* Books Grid */}
-        {data?.data && data.data.length > 0 ? (
+        {displayedBooks.length > 0 ? (
           <>
             <div className="mb-6 flex items-center justify-between flex-wrap gap-4">
               <div className="text-sm font-medium text-gray-300 bg-gray-800/50 border border-gray-700 px-4 py-2 rounded-lg">
-                Showing {(page - 1) * limit + 1} to {Math.min(page * limit, data.total)} of {data.total} books
+                Showing {(page - 1) * limit + 1} to {Math.min(page * limit, data?.total ?? 0)} of {data?.total ?? 0} books
               </div>
               <div className="flex items-center gap-2 text-gray-400">
                 <Filter className="w-4 h-4" />
@@ -73,13 +85,13 @@ export const BrowsePage: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
-              {data.data.map((book) => (
+              {displayedBooks.map((book) => (
                 <BookCard key={book.id} book={book} />
               ))}
             </div>
 
             {/* Pagination */}
-            {data.totalPages > 1 && (
+            {data && data.totalPages > 1 && (
               <div className="flex justify-center items-center gap-3 mb-8">
                 <button
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
@@ -89,9 +101,9 @@ export const BrowsePage: React.FC = () => {
                   ← Previous
                 </button>
 
-                {Array.from({ length: Math.min(5, data.totalPages) }).map((_, i) => {
+                {Array.from({ length: Math.min(5, data?.totalPages ?? 1) }).map((_, i) => {
                   const pageNum = Math.max(1, page - 2) + i;
-                  if (pageNum > data.totalPages) return null;
+                  if (pageNum > (data?.totalPages ?? 1)) return null;
                   return (
                     <button
                       key={pageNum}
@@ -108,8 +120,8 @@ export const BrowsePage: React.FC = () => {
                 })}
 
                 <button
-                  onClick={() => setPage((p) => Math.min(data.totalPages, p + 1))}
-                  disabled={page === data.totalPages}
+                  onClick={() => setPage((p) => Math.min(data?.totalPages ?? 1, p + 1))}
+                  disabled={page === (data?.totalPages ?? 1)}
                   className="px-6 py-2.5 font-semibold text-gray-300 hover:text-white bg-gray-800/50 hover:bg-gray-700 border border-gray-700 hover:border-primary-500 rounded-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-gray-800/50 disabled:hover:border-gray-700"
                 >
                   Next →

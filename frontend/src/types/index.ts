@@ -31,7 +31,6 @@ export interface Book {
   id: string;
   title: string;
   author: string;
-  isbn: string;
   description: string;
   coverUrl: string;
   publishedYear: number;
@@ -58,7 +57,6 @@ export interface BooksResponse {
 export interface CreateBookRequest {
   title: string;
   author: string;
-  isbn: string;
   description: string;
   coverUrl: string;
   publishedYear: number;
@@ -68,7 +66,6 @@ export interface CreateBookRequest {
 export interface UpdateBookRequest {
   title?: string;
   author?: string;
-  isbn?: string;
   description?: string;
   coverUrl?: string;
   publishedYear?: number;

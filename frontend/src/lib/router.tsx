@@ -7,6 +7,8 @@ import { LoginPage } from '@pages/LoginPage';
 import { RegisterPage } from '@pages/RegisterPage';
 import { RecommendationsPage } from '@pages/RecommendationsPage';
 import { AdminPage } from '@pages/AdminPage';
+import { AdminUsersPage } from '@pages/AdminUsersPage';
+import { ProfilePage } from '@pages/ProfilePage';
 import { Header } from '@components/Header';
 import { ErrorBoundary } from '@components/Error';
 import { useAuth } from '@context/AuthContext';
@@ -118,6 +120,26 @@ const adminRoute = createRoute({
   ),
 });
 
+const adminUsersRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/admin/users',
+  component: () => (
+    <AdminRoute>
+      <AdminUsersPage />
+    </AdminRoute>
+  ),
+});
+
+const profileRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/profile',
+  component: () => (
+    <ProtectedRoute>
+      <ProfilePage />
+    </ProtectedRoute>
+  ),
+});
+
 const routeTree = rootRoute.addChildren([
   homeRoute,
   browseRoute,
@@ -126,6 +148,8 @@ const routeTree = rootRoute.addChildren([
   registerRoute,
   recommendationsRoute,
   adminRoute,
+  adminUsersRoute,
+  profileRoute,
 ]);
 
 export const router = createRouter({ routeTree });

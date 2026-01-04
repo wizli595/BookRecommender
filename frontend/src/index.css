@@ -34,12 +34,9 @@ select {
 }
 
 /* Remove default styles */
-button {
-  /* border: none;
-  background: none; */
-  /* padding: 0;
-  margin: 0; */
-}
+/* button {
+  
+} */
 
 /* Scrollbar styling - Dark Theme */
 ::-webkit-scrollbar {

@@ -62,9 +62,12 @@ export const Header: React.FC = () => {
           <div className="hidden md:flex items-center gap-3">
             {isAuthenticated ? (
               <>
-                <span className="text-sm font-medium text-slate-300">
+                <Link
+                  to="/profile"
+                  className="[&.active]:text-blue-400 text-slate-300 hover:text-white transition-colors text-sm font-medium"
+                >
                   Hey, {user?.username}! 👋
-                </span>
+                </Link>
                 <button
                   onClick={async () => {
                     await logout();
@@ -145,9 +148,13 @@ export const Header: React.FC = () => {
             <div className="mt-4 pt-4 border-t border-slate-800 flex flex-col gap-3">
               {isAuthenticated ? (
                 <>
-                  <span className="text-sm font-medium text-slate-300 px-3">
+                  <Link
+                    to="/profile"
+                    className="[&.active]:text-blue-400 text-slate-300 hover:text-white transition-colors text-sm font-medium px-3"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
                     Hey, {user?.username}! 👋
-                  </span>
+                  </Link>
                   <button
                     onClick={async () => {
                       await logout();

@@ -8,8 +8,11 @@ import {
   Users,
   Zap,
 } from 'lucide-react';
+import { useAuth } from '@/context/AuthContext';
 
 export const HomePage: React.FC = () => {
+
+    const {isAuthenticated}=useAuth();
   return (
     <div className="bg-slate-950 text-slate-100">
 
@@ -48,13 +51,17 @@ export const HomePage: React.FC = () => {
               Browse Books <ArrowRight className="inline w-4 h-4 ml-1" />
             </Link>
 
-            <Link
+
+            {!isAuthenticated && (
+                 <Link
               to="/register"
               className="px-7 py-3 rounded-lg border border-slate-700
                 hover:bg-slate-900 transition"
             >
               Sign Up Free <ArrowRight className="inline w-4 h-4 ml-1" />
-            </Link>
+            </Link>)}
+            
+            
           </div>
         </div>
       </section>

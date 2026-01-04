@@ -15,6 +15,7 @@ export const useLikeBook = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['books'] });
       queryClient.invalidateQueries({ queryKey: ['recommendations'] });
+      queryClient.invalidateQueries({ queryKey: ['interactions'] });
     },
   });
 };
@@ -29,6 +30,7 @@ export const useUnlikeBook = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['books'] });
       queryClient.invalidateQueries({ queryKey: ['recommendations'] });
+      queryClient.invalidateQueries({ queryKey: ['interactions'] });
     },
   });
 };
@@ -46,6 +48,7 @@ export const useHateBook = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['books'] });
       queryClient.invalidateQueries({ queryKey: ['recommendations'] });
+      queryClient.invalidateQueries({ queryKey: ['interactions'] });
     },
   });
 };
@@ -60,6 +63,7 @@ export const useUnhateBook = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['books'] });
       queryClient.invalidateQueries({ queryKey: ['recommendations'] });
+      queryClient.invalidateQueries({ queryKey: ['interactions'] });
     },
   });
 };
@@ -77,6 +81,7 @@ export const useLoveBook = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['books'] });
       queryClient.invalidateQueries({ queryKey: ['recommendations'] });
+      queryClient.invalidateQueries({ queryKey: ['interactions'] });
     },
   });
 };
@@ -91,6 +96,7 @@ export const useUnloveBook = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['books'] });
       queryClient.invalidateQueries({ queryKey: ['recommendations'] });
+      queryClient.invalidateQueries({ queryKey: ['interactions'] });
     },
   });
 };
@@ -105,6 +111,7 @@ export const useFavoriteBook = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['books'] });
+      queryClient.invalidateQueries({ queryKey: ['interactions'] });
     },
   });
 };
@@ -118,6 +125,7 @@ export const useUnfavoriteBook = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['books'] });
+      queryClient.invalidateQueries({ queryKey: ['interactions'] });
     },
   });
 };

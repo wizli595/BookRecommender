@@ -83,10 +83,6 @@ export const BookDetailsPage: React.FC = () => {
 
               {/* Metadata */}
               <div className="mb-6 space-y-3">
-                <div>
-                  <span className="text-sm font-medium text-gray-500">ISBN</span>
-                  <p className="text-gray-900 font-mono">{book.isbn}</p>
-                </div>
                 {book.categories && book.categories.length > 0 && (
                   <div>
                     <span className="text-sm font-medium text-gray-500">Categories</span>
